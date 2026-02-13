@@ -1,0 +1,201 @@
+body {
+    margin: auto;
+    width: 100%;
+    height: 1560px;
+}
+
+#top {
+    width: 100%;
+    height: 60px; 
+}
+
+#pealkiri {
+    margin: auto;
+    width: 100%;
+    margin-top: 3%;
+    margin-left: 0%;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 36.8pt;
+}
+
+#searchBlock {
+    margin: auto;
+    margin-top: -3.5%;
+    margin-left: 81.1%;
+}
+
+#search {
+    margin: auto;
+    height: 45px;
+    width: 56%;
+    background-color: white;
+    border: 2px solid rgb(228, 228, 228);
+    border-radius: 3px;
+    padding-left: 16px; 
+    font-size: 16pt;
+}
+
+#search:focus {
+    outline: none;
+    border-color: #999;
+}
+
+#top-slider {
+    margin-top: 3%;
+    position: relative;
+    width: 100%;
+    height: 330px;
+    border-top: 6px solid black;
+    overflow: hidden;
+}
+
+.slider {
+    position: relative;
+    width: 53.7%;
+    height: 490px;
+    margin: 3% auto 0 auto;
+}
+
+#top-slider img, .slider img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: opacity 0.5s ease-in-out;
+}
+
+.fade-out {
+    opacity: 0;
+}
+
+.slider-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0,0,0,0.6);
+    color: white;
+    border: none;
+    font-size: 32px;
+    padding: 10px 15px;
+    cursor: pointer;
+    z-index: 10;
+}
+
+.prev { left: 15px; 
+}
+.next { right: 15px; 
+}
+
+#menüü {
+    background-color: black;
+    width: 100%;
+    height: 65px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+#menüü ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    height: 100%;
+    align-items: center;
+    margin-left: 1.1%;
+}
+
+#menüü li {
+    margin-right: 30px;
+}
+
+#menüü a {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14pt;
+    text-decoration: none;
+}
+
+.grey { color: rgb(124, 130, 132); }
+.active { color: white; }
+
+#menüü a:hover {
+    color: white;
+    transition: color 0.3s ease;
+}
+
+#left-block {
+    margin-top: 2.8%;
+    margin-left: 2.3%;
+    width: 60%;
+    float: left;
+}
+
+h1 {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 24.5pt;
+}
+
+#podcast {
+    margin: 2% 0 0 8%;
+    font-family: 'Times New Roman', Times, serif;
+    font-style: italic;
+    font-size: 21.3pt;
+    width: 92%;
+    text-align: left;
+    line-height: 37px;
+}
+
+h2 {
+    font-family: 'Times New Roman', Times, serif;
+    font-weight: lighter;
+    font-size: 41.5pt;
+    margin-top: 4%;
+    line-height: 80px;
+}
+
+#right-block {
+    margin-top: 2%;
+    margin-right: 3%;
+    width: 18%;
+    float: right;
+}
+
+#right-block ul {
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 12pt;
+    list-style-type: square;
+    padding-left: 20px;
+}
+
+#right-block li {
+    margin-top: 3.3%;
+    line-height: 21.3px;
+    transition: transform 0.3s ease;
+}
+
+#right-block li:hover {
+    transform: translateX(10px);
+}
+
+#right-block a {
+    transition: background-color 0.3s ease, color 0.3s ease;
+    border-radius: 3px;
+    padding: 2px 4px;
+    text-decoration: none;
+}
+
+h3 {
+    font-family: Arial, Helvetica, sans-serif;
+    margin-top: 10.4%;
+}
+
+.blueLink, .blueLink2 { color: rgb(32, 134, 222); 
+}
+.activeLink { color: rgb(117, 24, 198); 
+}
+span { color: rgb(137, 134, 134); 
+}
+
+#left-block a:hover, #right-block a:hover {
+    color: rgb(117, 24, 198);
+    transition: color 0.3s ease;
+}

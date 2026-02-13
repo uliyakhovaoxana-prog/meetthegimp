@@ -1,0 +1,154 @@
+<!DOCTYPE html> 
+<html lang="ru"> 
+<head> 
+    <link rel="stylesheet" href="meetthegimp.css"> 
+    <meta charset="utf-8"> 
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Цифровая фотография </title> 
+</head> 
+
+<body>
+    <div id="top">
+        <p id="pealkiri"><b>Цифровая фотография</b></p>
+        <form id="searchBlock">
+            <input type="text" id="search" name="search" placeholder="&#x1F50E;&#xFE0E; Search">
+        </form> 
+    </div>
+
+    <div id="top-slider">
+        <button class="slider-btn prev">‹</button>
+        <img id="top-slider-img" src="logo1.jpg" alt="Top Slider Image">
+        <button class="slider-btn next">›</button>
+    </div>
+
+    <nav id="menüü">
+        <ul>
+            <li><a href="#" class="grey">Главная</a></li>
+            <li><a href="#" class="grey">О проекте</a></li>
+            <li><a href="#" class="active">MTG</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <div id="left-block">
+            <h1>MTG</h1>
+            <div class="slider">
+                <button class="slider-btn prev">‹</button>
+                <img id="slider-image" src="meetthegimp-logo1.png" alt="Meet The GIMP Logo">
+                <button class="slider-btn next">›</button>
+            </div>
+            <p id="podcast">
+                Еженедельный видеоподкаст <a href="#" class="blueLink">Meet The GIMP</a> предлагает учебные
+                материалы по обработке фотографий с помощью бесплатно
+                распространяемого ПО <a href="#" class="blueLink">GIMP</a>. Подкаст на английском языке. Ниже 
+                приведены ссылки на эпизоды подкаста и перевод содержания эпизодов.
+            </p>
+            <h2> Содержание эпизодов подкаста meetthegimp.org </h2>
+        </div>
+
+        <div id="right-block">
+            <h3><b>Рубрики</b></h3>
+            <ul>
+                <li><a href="#" class="blueLink2">Галерея <span>(12)</span></a></li>
+                <li><a href="#" class="blueLink2">Новости сайта <span>(6)</span></a></li>
+                <li><a href="#" class="blueLink2">Обзоры ПО и фото-техники <span>(49)</span></a></li>
+                <li><a href="#" class="blueLink2">Обработка фотографий <span>(23)</span></a></li>
+                <li><a href="#" class="blueLink2">Поездки <span>(24)</span></a></li>
+                <li><a href="#" class="blueLink2">Публикации в сети <span>(27)</span></a></li>
+                <li><a href="#" class="blueLink2">Уроки фотографии <span>(3)</span></a></li>
+            </ul>
+
+            <h3><b>Страны</b></h3> 
+            <ul>
+                <li><a href="#" class="activeLink">Австрия</a></li>
+                <li><a href="#" class="blueLink2">Германия</a></li>
+                <li><a href="#" class="blueLink2">Греция</a></li>
+                <li><a href="#" class="blueLink2">Ирландия</a></li>
+                <li><a href="#" class="blueLink2">Таиланд</a></li>
+                <li><a href="#" class="blueLink2">Украина</a></li>
+                <li><a href="#" class="blueLink2">Южная Корея</a></li>
+            </ul>  
+
+            <h3><b>Важное</b></h3> 
+            <ul>
+                <li><a href="#" class="blueLink2">Бюджетное осветительное оборудование</a></li>
+                <li><a href="#" class="activeLink">Видеоподкаст о GIMP</a></li>
+                <li><a href="#" class="blueLink2">Маркировка объективов</a></li>
+                <li><a href="#" class="blueLink2">Очистка матрицы фотоаппарата</a></li>
+                <li><a href="#" class="blueLink2">Подборка статей о Hipstamatic</a></li>
+                <li><a href="#" class="blueLink2">Простой тест монитора</a></li>
+                <li><a href="#" class="blueLink2">Рабочий процесс обработки</a></li>
+                <li><a href="#" class="blueLink2">Тест объектива на бэк-фокус</a></li>
+                <li><a href="#" class="blueLink2">Что такое экспозиция?</a></li>
+            </ul>
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            function handleLinks(selector, activeClass, inactiveClass) {
+                const links = document.querySelectorAll(selector);
+                links.forEach(link => {
+                    link.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        links.forEach(l => {
+                            l.classList.remove(activeClass);
+                            l.classList.add(inactiveClass);
+                        });
+                        link.classList.add(activeClass);
+                        link.classList.remove(inactiveClass);
+                    });
+                });
+            }
+
+            handleLinks('#menüü a', 'active', 'grey');
+            handleLinks('#right-block a', 'activeLink', 'blueLink2');
+            handleLinks('#left-block a', 'activeLink', 'blueLink');
+
+            function setupSlider(containerSelector, images) {
+                const container = document.querySelector(containerSelector);
+                if (!container) return;
+                const img = container.querySelector('img');
+                let index = 0;
+
+                function updateImage(newIndex) {
+                    img.classList.add('fade-out');
+                    setTimeout(() => {
+                        index = newIndex;
+                        img.src = images[index];
+                        img.classList.remove('fade-out');
+                    }, 500);
+                }
+
+                container.querySelector('.next').onclick = () => updateImage((index + 1) % images.length);
+                container.querySelector('.prev').onclick = () => updateImage((index - 1 + images.length) % images.length);
+            }
+
+            setupSlider('.slider', ['meetthegimp-logo1.png', 'meetthegimp-logo2.png', 'meetthegimp-logo3.svg']);
+            setupSlider('#top-slider', ['logo1.jpg', 'logo2.jpg', 'logo3.jpg']);
+
+            document.getElementById('search').addEventListener('input', function(e) {
+                const text = e.target.value.toLowerCase();
+                const links = document.querySelectorAll('#right-block a');
+
+                links.forEach(link => {
+                    const linkText = link.innerText.toLowerCase();
+                    const parentLi = link.parentElement;
+
+                    if (text === "") {
+                        parentLi.style.display = "list-item";
+                        link.style.backgroundColor = "transparent";
+                        link.style.color = ""; 
+                    } else if (linkText.includes(text)) {
+                        parentLi.style.display = "list-item";
+                        link.style.backgroundColor = "#ffcc00"; 
+                        link.style.color = "black";
+                    } else {
+                        parentLi.style.display = "none";
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
